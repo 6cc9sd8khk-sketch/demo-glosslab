@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLOSS LAB — детейлинг-центр, Белград</title>
+<meta name="description" content="Полировка, керамика, химчистка салона и защитная плёнка. Запись онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090C;--p1:#0E1218;--p2:#151B24;--ink:#E8EEF5;--mut:#7D8896;--cy:#38E1FF;--line:#1F2733}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Exo 2',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Russo One',sans-serif;font-weight:400;margin:0;line-height:1.02;text-transform:uppercase}
+p{margin:0}a{color:inherit}
+.w{max-width:1260px;margin:0 auto;padding:0 20px}
+.chrome{background:linear-gradient(180deg,#fff 0%,#9AA6B4 45%,#E8EEF5 52%,#5B6675 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font:600 14px 'Exo 2';text-transform:uppercase;letter-spacing:.12em;text-decoration:none;color:#000;background:var(--cy);border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s}
+.btn:hover{filter:brightness(1.15) drop-shadow(0 0 12px var(--cy))}
+.btn.o{background:var(--p2);color:var(--ink)}
+header{position:absolute;top:0;left:0;right:0;z-index:10}
+.hd{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-family:'Russo One';font-size:22px;text-decoration:none;letter-spacing:.04em}.logo span{color:var(--cy)}
+.hd nav{display:flex;gap:30px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;background:radial-gradient(900px 500px at 70% 60%,rgba(56,225,255,.12),transparent 70%),linear-gradient(180deg,#07090C,#0B0F15)}
+.hero .w{display:grid;grid-template-columns:1fr;position:relative;width:100%}
+.hero h1{font-size:clamp(48px,8vw,128px);max-width:900px}
+.hero .sub{display:flex;gap:30px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.hero .sub p{max-width:420px;color:var(--mut);font-size:18px}
+.car{position:absolute;right:-4%;bottom:-6%;width:min(62vw,820px);pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8))}
+.sweep{animation:sw 4s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:28px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{font-family:'Russo One';font-size:40px;display:block;font-weight:400}.stats span{color:var(--mut);font-size:14px}
+section{padding:100px 0}
+.st{font-size:clamp(34px,5vw,72px);margin-bottom:16px}
+.sd{color:var(--mut);max-width:520px;margin-bottom:46px;font-size:17px}
+/* интерактивная машина */
+.zones{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.zcar{position:relative;background:var(--p1);border:1px solid var(--line);padding:30px}
+.zcar svg{width:100%;display:block}
+.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid var(--cy);background:rgba(56,225,255,.15);cursor:pointer;display:grid;place-items:center;font-weight:600;color:var(--cy);font-size:14px}
+.hot::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--cy);opacity:0;animation:pu 2s infinite}
+.hot.on{background:var(--cy);color:#000}
+@keyframes pu{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.zinfo{border-left:2px solid var(--cy);padding-left:26px;min-height:260px}
+.zinfo .n{font-family:'Russo One';color:var(--cy);font-size:14px;letter-spacing:.2em}
+.zinfo h3{font-size:34px;margin:12px 0 16px}
+.zinfo p{color:var(--mut);margin-bottom:20px}
+.zinfo .pr{font-family:'Russo One';font-size:28px}
+/* пакеты */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.pc{background:var(--p1);padding:34px;display:flex;flex-direction:column;gap:18px;position:relative}
+.pc.hot2{background:linear-gradient(180deg,#0F2630,var(--p1))}
+.pc.hot2::before{content:"Хит";position:absolute;top:0;right:0;background:var(--cy);color:#000;font-size:12px;font-weight:600;text-transform:uppercase;padding:6px 12px;letter-spacing:.1em}
+.pc h3{font-size:26px}.pc .p{font-family:'Russo One';font-size:44px}.pc .p small{font:400 14px 'Exo 2';color:var(--mut)}
+.pc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
+.pc li{display:flex;gap:10px;color:var(--mut);font-size:15px}.pc li b{color:var(--cy);font-weight:500}
+.pc li.no{opacity:.35;text-decoration:line-through}
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gi{position:relative;aspect-ratio:4/3;background:var(--p1);border:1px solid var(--line);overflow:hidden}
+.gi svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.gi:hover svg{transform:scale(1.06)}
+.gi span{position:absolute;left:14px;bottom:12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.gi i{position:absolute;right:14px;top:12px;font-style:normal;font-size:12px;color:var(--cy)}
+/* запись */
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:var(--p1);border:1px solid var(--line);padding:50px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}
+.days button{font:500 14px 'Exo 2';padding:10px 0;background:var(--p2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.days button small{display:block;font-size:11px;color:var(--mut)}
+.days button.on{border-color:var(--cy);color:var(--cy)}
+.days button:disabled{opacity:.3;cursor:not-allowed}
+form{display:grid;gap:12px}
+input,select{font:16px 'Exo 2';background:var(--p2);color:var(--ink);border:1px solid var(--line);padding:15px;outline:none}
+input:focus,select:focus{border-color:var(--cy)}
+.lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em}
+.ok{display:none;border:1px solid var(--cy);padding:30px}.ok h3{color:var(--cy);font-size:28px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:960px){.hd nav{display:none}.car{width:100vw;right:-20%;bottom:2%;opacity:.55}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.zones,.bk{grid-template-columns:1fr}.pk,.gal{grid-template-columns:1fr}.bk{padding:24px}section{padding:70px 0}.hot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px}.zinfo h3{font-size:22px;overflow-wrap:anywhere}.gal{grid-template-columns:1fr 1fr}.zinfo{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="w hd"><a class="logo" href="#">GLOSS<span>/</span>LAB</a><nav><a href="#zones">Услуги</a><a href="#pk">Пакеты</a><a href="#gal">Работы</a><a href="#bk">Запись</a></nav><a class="btn o" href="#bk" style="padding:12px 18px">Записаться</a></div></header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="w">
+    <h1><span class="chrome">Блеск, который</span> держится годами</h1>
+    <div class="sub"><a class="btn" href="#bk">Рассчитать стоимость →</a><p>Детейлинг-центр полного цикла: полировка, керамика, химчистка и антигравийная плёнка.</p></div>
+  </div>
+  <svg class="car" viewBox="0 0 800 300" aria-hidden="true">
+    <defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452"/><stop offset=".45" stop-color="#11151B"/><stop offset="1" stop-color="#05070A"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="cl"><path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z"/></clipPath></defs>
+    <ellipse cx="410" cy="240" rx="380" ry="20" fill="#000" opacity=".7"/>
+    <path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z" fill="url(#bd)" stroke="#5D6978" stroke-width="1"/>
+    <path d="M270 100 C310 82 400 78 470 82 L520 138 L240 142Z" fill="#0A1018" stroke="#38E1FF" stroke-opacity=".35"/>
+    <path d="M60 190 H760" stroke="#38E1FF" stroke-opacity=".5" stroke-width="1.5"/>
+    <g clip-path="url(#cl)"><rect class="sweep" x="0" y="0" width="160" height="300" fill="url(#gl)" transform="skewX(-20)"/></g>
+    <g><circle cx="190" cy="225" r="44" fill="#05070A" stroke="#2A323D" stroke-width="8"/><circle cx="190" cy="225" r="22" fill="none" stroke="#7D8896" stroke-width="3"/>
+    <circle cx="630" cy="225" r="44" fill="#05070A" stroke="#2A323D" stroke-width="8"/><circle cx="630" cy="225" r="22" fill="none" stroke="#7D8896" stroke-width="3"/></g>
+    <path d="M730 170 h30" stroke="#38E1FF" stroke-width="5" stroke-linecap="round"/><path d="M48 180 h20" stroke="#FF3B5C" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<div class="w"><div class="stats"><div><b>2 400+</b><span>автомобилей</span></div><div><b>5 лет</b><span>гарантия на керамику</span></div><div><b>9H</b><span>твёрдость покрытия</span></div><div><b>4.9 ★</b><span>отзывы на картах</span></div></div></div>
+
+<section id="zones"><div class="w">
+  <h2 class="st rv">Что делаем</h2><p class="sd rv">Нажмите на точку на машине — покажем, какие работы делаем с этой зоной.</p>
+  <div class="zones">
+    <div class="zcar rv" id="zcar">
+      <svg viewBox="0 0 800 300"><path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z" fill="none" stroke="#5D6978" stroke-width="2"/><path d="M270 100 C310 82 400 78 470 82 L520 138 L240 142Z" fill="none" stroke="#38E1FF" stroke-opacity=".4"/><circle cx="190" cy="225" r="44" fill="none" stroke="#5D6978" stroke-width="2"/><circle cx="630" cy="225" r="44" fill="none" stroke="#5D6978" stroke-width="2"/><path d="M60 190 H760" stroke="#2A323D"/></svg>
+    </div>
+    <div class="zinfo" id="zinfo"></div>
+  </div>
+</div></section>
+
+<section id="pk"><div class="w">
+  <h2 class="st rv">Пакеты</h2><p class="sd rv">Цена для седана среднего класса. Для кроссовера +15%, внедорожника +25%.</p>
+  <div class="pk">
+    <div class="pc rv"><h3>Refresh</h3><div class="p">9 900 <small>RSD</small></div><ul><li><b>✓</b>Двухфазная мойка</li><li><b>✓</b>Химчистка дисков</li><li><b>✓</b>Воск, 1 месяц</li><li class="no">Полировка</li><li class="no">Керамика</li></ul><a class="btn o" href="#bk" data-p="Refresh">Выбрать</a></div>
+    <div class="pc hot2 rv"><h3>Gloss</h3><div class="p">34 900 <small>RSD</small></div><ul><li><b>✓</b>Всё из Refresh</li><li><b>✓</b>Восстановительная полировка</li><li><b>✓</b>Керамика 1 слой, 1 год</li><li><b>✓</b>Антидождь на стёкла</li><li class="no">Плёнка</li></ul><a class="btn" href="#bk" data-p="Gloss">Выбрать</a></div>
+    <div class="pc rv"><h3>Armor</h3><div class="p">129 000 <small>RSD</small></div><ul><li><b>✓</b>Всё из Gloss</li><li><b>✓</b>Керамика 3 слоя, 5 лет</li><li><b>✓</b>Плёнка на капот и фары</li><li><b>✓</b>Химчистка салона</li><li><b>✓</b>Бесплатный уход 1 год</li></ul><a class="btn o" href="#bk" data-p="Armor">Выбрать</a></div>
+  </div>
+</div></section>
+
+<section id="gal"><div class="w">
+  <h2 class="st rv">Работы</h2><p class="sd rv">Последние автомобили, которые уехали от нас блестящими.</p>
+  <div class="gal" id="galw"></div>
+</div></section>
+
+<section id="bk"><div class="w">
+  <div class="bk rv">
+    <div><h2 class="st">Запись</h2><p style="color:var(--mut)">Выберите день — подтвердим время в течение часа. Осмотр и консультация бесплатно.</p><p style="margin-top:24px;color:var(--mut)">Белград, Нови Београд · Пн–Сб 8:00–20:00</p></div>
+    <div>
+      <form id="f" novalidate>
+        <span class="lbl">День</span><div class="days" id="days"></div>
+        <select id="pkg"><option>Refresh</option><option selected>Gloss</option><option>Armor</option><option>Только консультация</option></select>
+        <input id="car" placeholder="Марка и модель*" required>
+        <input placeholder="Телефон*" type="tel" required>
+        <button class="btn" type="submit">Записаться →</button>
+      </form>
+      <div class="ok" id="ok"><h3>Вы записаны</h3><p id="okt"></p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 GLOSS LAB</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const Z=[[24,46,'Кузов','Восстановительная полировка','Убираем голограммы, мелкие царапины и следы моек. Возвращаем глубину цвета.','от 24 000 RSD'],
+ [47,30,'Стёкла','Антидождь и полировка стёкол','Вода скатывается уже на 60 км/ч. Убираем следы дворников.','от 4 500 RSD'],
+ [86,62,'Фары','Полировка и плёнка на фары','Мутные фары снова прозрачные, плёнка защищает от сколов.','от 6 000 RSD'],
+ [79,76,'Диски','Химчистка и керамика дисков','Тормозная пыль больше не въедается, диски моются водой.','от 7 500 RSD'],
+ [44,58,'Салон','Химчистка салона','Сиденья, потолок, ковры. Убираем запахи озонатором.','от 14 000 RSD']];
+$('zcar').insertAdjacentHTML('beforeend',Z.map((z,i)=>`<button class="hot" style="left:${z[0]}%;top:${z[1]}%" data-i="${i}" aria-label="${z[2]}">${i+1}</button>`).join(''));
+function zone(i){const z=Z[i];$('zinfo').innerHTML=`<div class="n">ЗОНА 0${i+1} · ${z[2].toUpperCase()}</div><h3>${z[3]}</h3><p>${z[4]}</p><div class="pr">${z[5]}</div>`;
+ document.querySelectorAll('.hot').forEach((h,k)=>h.classList.toggle('on',k===i))}
+zone(0);$('zcar').onclick=e=>{const h=e.target.closest('.hot');if(h)zone(+h.dataset.i)};
+const G=[['#B3121F','Audi A5','Керамика'],['#E8E8E8','Tesla Model 3','Плёнка PPF'],['#1F3B73','BMW 3','Полировка'],['#0F0F0F','Mercedes C','Armor'],['#4E5B31','Defender','Химчистка'],['#C7A24A','Porsche 911','Керамика']];
+$('galw').innerHTML=G.map(([c,n,t])=>`<div class="gi rv"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0B0F15"/><ellipse cx="200" cy="232" rx="170" ry="10" fill="#000"/><path d="M30 200 C30 176 60 170 90 166 L140 132 C170 118 240 114 280 120 C310 126 330 146 352 160 C370 166 380 176 380 196 V212 H30Z" fill="${c}"/><path d="M150 136 C176 124 236 122 270 126 L296 160 H136Z" fill="#0A1018" opacity=".85"/><path d="M60 156 C150 140 260 140 360 170" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/><circle cx="110" cy="214" r="24" fill="#05070A" stroke="#333" stroke-width="5"/><circle cx="310" cy="214" r="24" fill="#05070A" stroke="#333" stroke-width="5"/></svg><span>${n}</span><i>${t}</i></div>`).join('');
+const dn=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];let sel=null;const now=new Date();
+$('days').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()+i+1);const off=d.getDay()===0;return `<button type="button" ${off?'disabled':''} data-d="${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}">${d.getDate()}<small>${dn[d.getDay()]}</small></button>`}).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('days').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.d};
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>$('pkg').value=a.dataset.p));
+$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.style.borderColor=b?'#FF3B5C':'';if(b)ok=false});
+ if(!sel){$('days').style.outline='1px solid #FF3B5C';ok=false}else $('days').style.outline='';
+ if(ok){e.target.style.display='none';$('ok').style.display='block';$('okt').textContent=`${$('car').value}, пакет ${$('pkg').value}, ${sel}. Администратор подтвердит время в течение часа.`}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
