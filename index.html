@@ -62,10 +62,17 @@ section{padding:100px 0}
 /* галерея */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gi{position:relative;aspect-ratio:4/3;background:var(--p1);border:1px solid var(--line);overflow:hidden}
-.gi svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
-.gi:hover svg{transform:scale(1.06)}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gi::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}.gi span,.gi i{z-index:1}
+.gal .gi:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gi:hover img{transform:scale(1.06)}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;opacity:.75}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#07090C 15%,rgba(7,9,12,.55) 55%,rgba(7,9,12,.1)),linear-gradient(0deg,#07090C,transparent 30%)}
+.hero .w{z-index:2}.hero .car{display:none}
+.bkp{margin-top:28px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);position:relative}
+.bkp img{width:100%;height:100%;object-fit:cover}.bkp span{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,9,12,.7);padding:6px 10px;border-radius:999px}
 .gi span{position:absolute;left:14px;bottom:12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
-.gi i{position:absolute;right:14px;top:12px;font-style:normal;font-size:12px;color:var(--cy)}
+.gi i{position:absolute;right:14px;top:12px;font-style:normal;font-size:12px;color:var(--cy);background:rgba(7,9,12,.8);padding:5px 9px;border:1px solid rgba(56,225,255,.3)}
 /* запись */
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:var(--p1);border:1px solid var(--line);padding:50px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}
@@ -81,7 +88,7 @@ input:focus,select:focus{border-color:var(--cy)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:960px){.hd nav{display:none}.car{width:100vw;right:-20%;bottom:2%;opacity:.55}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.zones,.bk{grid-template-columns:1fr}.pk,.gal{grid-template-columns:1fr}.bk{padding:24px}section{padding:70px 0}.hot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px}.zinfo h3{font-size:22px;overflow-wrap:anywhere}.gal{grid-template-columns:1fr 1fr}.zinfo{min-height:0}}
+@media(max-width:960px){.gal .gi:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}.hbg{object-position:62% 50%}.hd nav{display:none}.car{width:100vw;right:-20%;bottom:2%;opacity:.55}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.zones,.bk{grid-template-columns:1fr}.pk,.gal{grid-template-columns:1fr}.bk{padding:24px}section{padding:70px 0}.hot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px}.zinfo h3{font-size:22px;overflow-wrap:anywhere}.gal{grid-template-columns:1fr 1fr}.zinfo{min-height:0}}
 </style>
 </head>
 <body>
@@ -89,6 +96,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <main>
 <section class="hero" style="padding:0">
+  <img class="hbg" src="img/p9.webp" alt="">
   <div class="w">
     <h1><span class="chrome">Блеск, который</span> держится годами</h1>
     <div class="sub"><a class="btn" href="#bk">Рассчитать стоимость →</a><p>Детейлинг-центр полного цикла: полировка, керамика, химчистка и антигравийная плёнка.</p></div>
@@ -163,8 +171,8 @@ $('zcar').insertAdjacentHTML('beforeend',Z.map((z,i)=>`<button class="hot" style
 function zone(i){const z=Z[i];$('zinfo').innerHTML=`<div class="n">ЗОНА 0${i+1} · ${z[2].toUpperCase()}</div><h3>${z[3]}</h3><p>${z[4]}</p><div class="pr">${z[5]}</div>`;
  document.querySelectorAll('.hot').forEach((h,k)=>h.classList.toggle('on',k===i))}
 zone(0);$('zcar').onclick=e=>{const h=e.target.closest('.hot');if(h)zone(+h.dataset.i)};
-const G=[['#B3121F','Audi A5','Керамика'],['#E8E8E8','Tesla Model 3','Плёнка PPF'],['#1F3B73','BMW 3','Полировка'],['#0F0F0F','Mercedes C','Armor'],['#4E5B31','Defender','Химчистка'],['#C7A24A','Porsche 911','Керамика']];
-$('galw').innerHTML=G.map(([c,n,t])=>`<div class="gi rv"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0B0F15"/><ellipse cx="200" cy="232" rx="170" ry="10" fill="#000"/><path d="M30 200 C30 176 60 170 90 166 L140 132 C170 118 240 114 280 120 C310 126 330 146 352 160 C370 166 380 176 380 196 V212 H30Z" fill="${c}"/><path d="M150 136 C176 124 236 122 270 126 L296 160 H136Z" fill="#0A1018" opacity=".85"/><path d="M60 156 C150 140 260 140 360 170" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/><circle cx="110" cy="214" r="24" fill="#05070A" stroke="#333" stroke-width="5"/><circle cx="310" cy="214" r="24" fill="#05070A" stroke="#333" stroke-width="5"/></svg><span>${n}</span><i>${t}</i></div>`).join('');
+const G=[['p18','Lamborghini Huracán','Плёнка PPF'],['p1','Lexus RC','Полировка'],['p6','Volvo V40','Керамика'],['p10','Audi A6 · салон','Химчистка'],['p14','Porsche Cayenne','Полировка'],['p13','Toyota RAV4','Двухфазная мойка']];
+$('galw').innerHTML=G.map(([c,n,t],k)=>`<div class="gi rv"><img src="img/${c}.webp" alt="${n}" loading="lazy"><span>${n}</span><i>${t}</i></div>`).join('');
 const dn=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];let sel=null;const now=new Date();
 $('days').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()+i+1);const off=d.getDay()===0;return `<button type="button" ${off?'disabled':''} data-d="${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}">${d.getDate()}<small>${dn[d.getDay()]}</small></button>`}).join('');
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('days').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.d};
