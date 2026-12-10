@@ -3,185 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GLOSS LAB — детейлинг-центр, Белград</title>
-<meta name="description" content="Полировка, керамика, химчистка салона и защитная плёнка. Запись онлайн.">
+<title>GLOSS/LAB — детейлинг-центр в Белграде</title>
+<meta name="description" content="Полировка, керамика 9H, антигравийная плёнка и химчистка салона. Детейлинг-центр полного цикла в Нови Београде.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2307090C%22/%3E%3Cpath d=%22M6 24L20 6h6L12 24z%22 fill=%22%2338E1FF%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07090C;--p1:#0E1218;--p2:#151B24;--ink:#E8EEF5;--mut:#7D8896;--cy:#38E1FF;--line:#1F2733}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Exo 2',sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Russo One',sans-serif;font-weight:400;margin:0;line-height:1.02;text-transform:uppercase}
-p{margin:0}a{color:inherit}
-.w{max-width:1260px;margin:0 auto;padding:0 20px}
-.chrome{background:linear-gradient(180deg,#fff 0%,#9AA6B4 45%,#E8EEF5 52%,#5B6675 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font:600 14px 'Exo 2';text-transform:uppercase;letter-spacing:.12em;text-decoration:none;color:#000;background:var(--cy);border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s}
-.btn:hover{filter:brightness(1.15) drop-shadow(0 0 12px var(--cy))}
-.btn.o{background:var(--p2);color:var(--ink)}
-header{position:absolute;top:0;left:0;right:0;z-index:10}
-.hd{display:flex;align-items:center;justify-content:space-between;height:80px}
-.logo{font-family:'Russo One';font-size:22px;text-decoration:none;letter-spacing:.04em}.logo span{color:var(--cy)}
-.hd nav{display:flex;gap:30px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
-.hero{min-height:100svh;display:flex;align-items:center;position:relative;background:radial-gradient(900px 500px at 70% 60%,rgba(56,225,255,.12),transparent 70%),linear-gradient(180deg,#07090C,#0B0F15)}
-.hero .w{display:grid;grid-template-columns:1fr;position:relative;width:100%}
-.hero h1{font-size:clamp(48px,8vw,128px);max-width:900px}
-.hero .sub{display:flex;gap:30px;align-items:center;margin-top:30px;flex-wrap:wrap}
-.hero .sub p{max-width:420px;color:var(--mut);font-size:18px}
-.car{position:absolute;right:-4%;bottom:-6%;width:min(62vw,820px);pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8))}
-.sweep{animation:sw 4s ease-in-out infinite}
-@keyframes sw{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
-.stats div{padding:28px 20px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.stats b{font-family:'Russo One';font-size:40px;display:block;font-weight:400}.stats span{color:var(--mut);font-size:14px}
-section{padding:100px 0}
-.st{font-size:clamp(34px,5vw,72px);margin-bottom:16px}
-.sd{color:var(--mut);max-width:520px;margin-bottom:46px;font-size:17px}
-/* интерактивная машина */
-.zones{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
-.zcar{position:relative;background:var(--p1);border:1px solid var(--line);padding:30px}
-.zcar svg{width:100%;display:block}
-.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid var(--cy);background:rgba(56,225,255,.15);cursor:pointer;display:grid;place-items:center;font-weight:600;color:var(--cy);font-size:14px}
-.hot::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--cy);opacity:0;animation:pu 2s infinite}
-.hot.on{background:var(--cy);color:#000}
-@keyframes pu{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.3);opacity:0}}
-.zinfo{border-left:2px solid var(--cy);padding-left:26px;min-height:260px}
-.zinfo .n{font-family:'Russo One';color:var(--cy);font-size:14px;letter-spacing:.2em}
-.zinfo h3{font-size:34px;margin:12px 0 16px}
-.zinfo p{color:var(--mut);margin-bottom:20px}
-.zinfo .pr{font-family:'Russo One';font-size:28px}
-/* пакеты */
-.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
-.pc{background:var(--p1);padding:34px;display:flex;flex-direction:column;gap:18px;position:relative}
-.pc.hot2{background:linear-gradient(180deg,#0F2630,var(--p1))}
-.pc.hot2::before{content:"Хит";position:absolute;top:0;right:0;background:var(--cy);color:#000;font-size:12px;font-weight:600;text-transform:uppercase;padding:6px 12px;letter-spacing:.1em}
-.pc h3{font-size:26px}.pc .p{font-family:'Russo One';font-size:44px}.pc .p small{font:400 14px 'Exo 2';color:var(--mut)}
-.pc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
-.pc li{display:flex;gap:10px;color:var(--mut);font-size:15px}.pc li b{color:var(--cy);font-weight:500}
-.pc li.no{opacity:.35;text-decoration:line-through}
-/* галерея */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gi{position:relative;aspect-ratio:4/3;background:var(--p1);border:1px solid var(--line);overflow:hidden}
-.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.gi::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}.gi span,.gi i{z-index:1}
-.gal .gi:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.gi:hover img{transform:scale(1.06)}
-.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;opacity:.75}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#07090C 15%,rgba(7,9,12,.55) 55%,rgba(7,9,12,.1)),linear-gradient(0deg,#07090C,transparent 30%)}
-.hero .w{z-index:2}.hero .car{display:none}
-.bkp{margin-top:28px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);position:relative}
-.bkp img{width:100%;height:100%;object-fit:cover}.bkp span{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,9,12,.7);padding:6px 10px;border-radius:999px}
-.gi span{position:absolute;left:14px;bottom:12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
-.gi i{position:absolute;right:14px;top:12px;font-style:normal;font-size:12px;color:var(--cy);background:rgba(7,9,12,.8);padding:5px 9px;border:1px solid rgba(56,225,255,.3)}
-/* запись */
-.bk{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:var(--p1);border:1px solid var(--line);padding:50px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}
-.days button{font:500 14px 'Exo 2';padding:10px 0;background:var(--p2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
-.days button small{display:block;font-size:11px;color:var(--mut)}
-.days button.on{border-color:var(--cy);color:var(--cy)}
-.days button:disabled{opacity:.3;cursor:not-allowed}
-form{display:grid;gap:12px}
-input,select{font:16px 'Exo 2';background:var(--p2);color:var(--ink);border:1px solid var(--line);padding:15px;outline:none}
-input:focus,select:focus{border-color:var(--cy)}
-.lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em}
-.ok{display:none;border:1px solid var(--cy);padding:30px}.ok h3{color:var(--cy);font-size:28px;margin-bottom:8px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
-footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:960px){.gal .gi:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}.hbg{object-position:62% 50%}.hd nav{display:none}.car{width:100vw;right:-20%;bottom:2%;opacity:.55}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.zones,.bk{grid-template-columns:1fr}.pk,.gal{grid-template-columns:1fr}.bk{padding:24px}section{padding:70px 0}.hot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px}.zinfo h3{font-size:22px;overflow-wrap:anywhere}.gal{grid-template-columns:1fr 1fr}.zinfo{min-height:0}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="w hd"><a class="logo" href="#">GLOSS<span>/</span>LAB</a><nav><a href="#zones">Услуги</a><a href="#pk">Пакеты</a><a href="#gal">Работы</a><a href="#bk">Запись</a></nav><a class="btn o" href="#bk" style="padding:12px 18px">Записаться</a></div></header>
 
-<main>
-<section class="hero" style="padding:0">
-  <img class="hbg" src="img/p9.webp" alt="">
-  <div class="w">
-    <h1><span class="chrome">Блеск, который</span> держится годами</h1>
-    <div class="sub"><a class="btn" href="#bk">Рассчитать стоимость →</a><p>Детейлинг-центр полного цикла: полировка, керамика, химчистка и антигравийная плёнка.</p></div>
+<div class="pl" id="pl" aria-hidden="true"><div class="pl-l" id="pll"></div><p class="pl-t">КАЛИБРУЕМ СВЕТ · <b id="pln">000</b></p></div>
+<div class="k-bar"></div><div class="k-grain"></div>
+
+<header class="hd" id="hd">
+  <a class="logo" href="#top">GLOSS<span>/</span>LAB</a>
+  <nav><a href="#zones">Услуги</a><a href="#layers">Защита</a><a href="#pk">Пакеты</a><a href="#gal">Работы</a></nav>
+  <a class="hd-b" href="#bk" data-mag>Записаться</a>
+</header>
+
+<main id="top">
+<!-- ГЕРОЙ: хром, который бликует за курсором -->
+<section class="hero" id="hero">
+  <div class="hero-bg"><img src="img/p9.webp" alt="Чёрный седан после полировки"></div>
+  <div class="hero-ref" id="href" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="hero-k"><i></i>Детейлинг-центр · Нови Београд</p>
+    <h1 class="hero-h" id="hh"><span class="chrome">Блеск,</span> <span class="chrome">который</span><br><span class="chrome">держится</span> <span class="out">годами</span></h1>
+    <div class="hero-row">
+      <p>Полировка, керамика 9H, антигравийная плёнка и химчистка салона. Каждая машина — под светом инспекционных ламп.</p>
+      <a class="btn" href="#bk" data-mag><span>Рассчитать стоимость</span><i>→</i></a>
+    </div>
   </div>
-  <svg class="car" viewBox="0 0 800 300" aria-hidden="true">
-    <defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452"/><stop offset=".45" stop-color="#11151B"/><stop offset="1" stop-color="#05070A"/></linearGradient>
-    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="cl"><path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z"/></clipPath></defs>
-    <ellipse cx="410" cy="240" rx="380" ry="20" fill="#000" opacity=".7"/>
-    <path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z" fill="url(#bd)" stroke="#5D6978" stroke-width="1"/>
-    <path d="M270 100 C310 82 400 78 470 82 L520 138 L240 142Z" fill="#0A1018" stroke="#38E1FF" stroke-opacity=".35"/>
-    <path d="M60 190 H760" stroke="#38E1FF" stroke-opacity=".5" stroke-width="1.5"/>
-    <g clip-path="url(#cl)"><rect class="sweep" x="0" y="0" width="160" height="300" fill="url(#gl)" transform="skewX(-20)"/></g>
-    <g><circle cx="190" cy="225" r="44" fill="#05070A" stroke="#2A323D" stroke-width="8"/><circle cx="190" cy="225" r="22" fill="none" stroke="#7D8896" stroke-width="3"/>
-    <circle cx="630" cy="225" r="44" fill="#05070A" stroke="#2A323D" stroke-width="8"/><circle cx="630" cy="225" r="22" fill="none" stroke="#7D8896" stroke-width="3"/></g>
-    <path d="M730 170 h30" stroke="#38E1FF" stroke-width="5" stroke-linecap="round"/><path d="M48 180 h20" stroke="#FF3B5C" stroke-width="5" stroke-linecap="round"/>
-  </svg>
+  <div class="stats" id="stats">
+    <div><b><span data-count="2400">2400</span>+</b><span>автомобилей</span></div>
+    <div><b><span data-count="5">5</span> лет</b><span>гарантия на керамику</span></div>
+    <div><b>9H</b><span>твёрдость покрытия</span></div>
+    <div><b><span data-count="4.9" data-dec="1">4,9</span> ★</b><span>отзывы на картах</span></div>
+  </div>
 </section>
 
-<div class="w"><div class="stats"><div><b>2 400+</b><span>автомобилей</span></div><div><b>5 лет</b><span>гарантия на керамику</span></div><div><b>9H</b><span>твёрдость покрытия</span></div><div><b>4.9 ★</b><span>отзывы на картах</span></div></div></div>
+<div class="tape" aria-hidden="true"><div data-marquee data-speed="40"><div class="mq-t"><span>CERAMIC 9H <i>/</i> PPF <i>/</i> POLISH <i>/</i> INTERIOR <i>/</i> HEADLIGHTS <i>/</i> WHEELS <i>/</i>&nbsp;</span><span>CERAMIC 9H <i>/</i> PPF <i>/</i> POLISH <i>/</i> INTERIOR <i>/</i> HEADLIGHTS <i>/</i> WHEELS <i>/</i>&nbsp;</span></div></div></div>
 
-<section id="zones"><div class="w">
-  <h2 class="st rv">Что делаем</h2><p class="sd rv">Нажмите на точку на машине — покажем, какие работы делаем с этой зоной.</p>
-  <div class="zones">
-    <div class="zcar rv" id="zcar">
-      <svg viewBox="0 0 800 300"><path d="M40 210 C40 170 90 160 150 150 L250 92 C300 66 420 60 500 70 C560 78 610 110 660 140 C720 150 770 165 770 205 L770 225 L40 225Z" fill="none" stroke="#5D6978" stroke-width="2"/><path d="M270 100 C310 82 400 78 470 82 L520 138 L240 142Z" fill="none" stroke="#38E1FF" stroke-opacity=".4"/><circle cx="190" cy="225" r="44" fill="none" stroke="#5D6978" stroke-width="2"/><circle cx="630" cy="225" r="44" fill="none" stroke="#5D6978" stroke-width="2"/><path d="M60 190 H760" stroke="#2A323D"/></svg>
+<!-- ЗОНЫ: чертёж машины -->
+<section class="zones" id="zones">
+  <div class="z-h"><p class="kick">01 · Что делаем</p><h2 class="h2" data-split>Нажмите на&nbsp;зону</h2><p class="sd" data-up>Покажем, какие работы делаем с каждой частью машины — и сколько это стоит.</p></div>
+  <div class="z-w">
+    <div class="zcar" id="zcar">
+      <svg viewBox="0 0 1000 360" aria-hidden="true">
+        <defs><linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="#38E1FF" stop-opacity="0"/><stop offset=".5" stop-color="#38E1FF" stop-opacity=".5"/><stop offset="1" stop-color="#38E1FF" stop-opacity="0"/></linearGradient></defs>
+        <g class="grid-l"><path d="M0 300 H1000"/><path d="M0 330 H1000" opacity=".4"/></g>
+        <g class="wire">
+          <path class="body" d="M70 266 C60 240 62 214 84 196 L210 176 C250 150 290 118 340 106 C420 90 520 88 580 100 C625 112 660 140 700 168 L870 190 C915 196 938 214 942 240 L944 266 L842 266 A72 72 0 0 0 698 266 L330 266 A72 72 0 0 0 186 266 Z"/>
+          <path d="M232 178 C270 150 310 124 352 114 C430 100 520 100 572 108 C610 120 640 145 668 170 Z"/>
+          <path d="M462 103 L466 176 M466 176 L470 262 M330 180 L326 256"/>
+          <path d="M84 208 C300 196 700 196 900 206"/>
+          <path d="M880 198 C905 200 925 210 932 222 L890 214 Z"/>
+          <path d="M78 204 L110 198 L104 214 L80 218 Z"/>
+          <path d="M650 160 l22 -6 l6 14 l-24 4 Z"/>
+          <circle cx="258" cy="266" r="58"/><circle cx="258" cy="266" r="34"/><circle cx="770" cy="266" r="58"/><circle cx="770" cy="266" r="34"/>
+          <path d="M258 232 V300 M224 266 H292 M770 232 V300 M736 266 H804" opacity=".5"/>
+        </g>
+        <rect class="scanbar" id="scanbar" x="-160" y="60" width="160" height="250" fill="url(#scan)"/>
+      </svg>
+      <button class="hot" style="left:40%;top:64%" data-i="0" aria-label="Кузов">1</button>
+      <button class="hot" style="left:63%;top:36%" data-i="1" aria-label="Стёкла">2</button>
+      <button class="hot" style="left:90%;top:58%" data-i="2" aria-label="Фары">3</button>
+      <button class="hot" style="left:77%;top:74%" data-i="3" aria-label="Диски">4</button>
+      <button class="hot" style="left:44%;top:40%" data-i="4" aria-label="Салон">5</button>
     </div>
-    <div class="zinfo" id="zinfo"></div>
+    <div class="zinfo" id="zinfo" aria-live="polite"><div class="zi-n" id="zn"></div><h3 id="zt"></h3><p id="zd"></p><b id="zp"></b></div>
   </div>
-</div></section>
+</section>
 
-<section id="pk"><div class="w">
-  <h2 class="st rv">Пакеты</h2><p class="sd rv">Цена для седана среднего класса. Для кроссовера +15%, внедорожника +25%.</p>
-  <div class="pk">
-    <div class="pc rv"><h3>Refresh</h3><div class="p">9 900 <small>RSD</small></div><ul><li><b>✓</b>Двухфазная мойка</li><li><b>✓</b>Химчистка дисков</li><li><b>✓</b>Воск, 1 месяц</li><li class="no">Полировка</li><li class="no">Керамика</li></ul><a class="btn o" href="#bk" data-p="Refresh">Выбрать</a></div>
-    <div class="pc hot2 rv"><h3>Gloss</h3><div class="p">34 900 <small>RSD</small></div><ul><li><b>✓</b>Всё из Refresh</li><li><b>✓</b>Восстановительная полировка</li><li><b>✓</b>Керамика 1 слой, 1 год</li><li><b>✓</b>Антидождь на стёкла</li><li class="no">Плёнка</li></ul><a class="btn" href="#bk" data-p="Gloss">Выбрать</a></div>
-    <div class="pc rv"><h3>Armor</h3><div class="p">129 000 <small>RSD</small></div><ul><li><b>✓</b>Всё из Gloss</li><li><b>✓</b>Керамика 3 слоя, 5 лет</li><li><b>✓</b>Плёнка на капот и фары</li><li><b>✓</b>Химчистка салона</li><li><b>✓</b>Бесплатный уход 1 год</li></ul><a class="btn o" href="#bk" data-p="Armor">Выбрать</a></div>
-  </div>
-</div></section>
-
-<section id="gal"><div class="w">
-  <h2 class="st rv">Работы</h2><p class="sd rv">Последние автомобили, которые уехали от нас блестящими.</p>
-  <div class="gal" id="galw"></div>
-</div></section>
-
-<section id="bk"><div class="w">
-  <div class="bk rv">
-    <div><h2 class="st">Запись</h2><p style="color:var(--mut)">Выберите день — подтвердим время в течение часа. Осмотр и консультация бесплатно.</p><p style="margin-top:24px;color:var(--mut)">Белград, Нови Београд · Пн–Сб 8:00–20:00</p></div>
-    <div>
-      <form id="f" novalidate>
-        <span class="lbl">День</span><div class="days" id="days"></div>
-        <select id="pkg"><option>Refresh</option><option selected>Gloss</option><option>Armor</option><option>Только консультация</option></select>
-        <input id="car" placeholder="Марка и модель*" required>
-        <input placeholder="Телефон*" type="tel" required>
-        <button class="btn" type="submit">Записаться →</button>
-      </form>
-      <div class="ok" id="ok"><h3>Вы записаны</h3><p id="okt"></p></div>
+<!-- СЛОИ ЗАЩИТЫ -->
+<section class="layers" id="layers">
+  <div class="ly-pin">
+    <div class="ly-l">
+      <p class="kick">02 · Из чего состоит блеск</p>
+      <h2 class="h2" data-split>Шесть слоёв между сколом и&nbsp;краской</h2>
+      <ol class="ly-list" id="lyl">
+        <li><b>Металл</b><span>сталь или алюминий кузова</span></li>
+        <li><b>Грунт</b><span>~ 30 мкм · защита от коррозии</span></li>
+        <li><b>Базовая эмаль</b><span>~ 15 мкм · тот самый цвет</span></li>
+        <li><b>Лак</b><span>~ 40 мкм · его мы и полируем</span></li>
+        <li><b>Керамика 9H</b><span>1–3 мкм · твёрдое стекло поверх лака</span></li>
+        <li><b>Плёнка PPF</b><span>~ 200 мкм · держит удар камня</span></li>
+      </ol>
+    </div>
+    <div class="ly-s">
+      <div class="stack" id="stack">
+        <i class="sl s0"></i><i class="sl s1"></i><i class="sl s2"></i><i class="sl s3"></i><i class="sl s4"></i><i class="sl s5"></i>
+      </div>
+      <p class="ly-mk">Толщина над металлом: <b id="mk">0</b> мкм</p>
     </div>
   </div>
-</div></section>
+</section>
+
+<!-- ПАКЕТЫ -->
+<section class="pk" id="pk">
+  <div class="pk-h"><p class="kick">03 · Пакеты</p><h2 class="h2" data-split>Выберите уровень</h2><p class="sd" data-up>Цена для седана среднего класса. Кроссовер +15%, внедорожник +25%.</p></div>
+  <div class="pcs">
+    <article class="pc"><div class="pc-in"><span class="pc-n">LVL 01</span><h3>Refresh</h3><div class="p"><b>9 900</b> RSD</div><ul><li>Двухфазная мойка</li><li>Химчистка дисков</li><li>Воск, 1 месяц</li><li class="no">Полировка</li><li class="no">Керамика</li></ul><a class="btn o" href="#bk" data-p="Refresh">Выбрать</a></div></article>
+    <article class="pc hot2"><div class="pc-in"><span class="pc-n">LVL 02 · хит</span><h3>Gloss</h3><div class="p"><b>34 900</b> RSD</div><ul><li>Всё из Refresh</li><li>Восстановительная полировка</li><li>Керамика 1 слой, 1 год</li><li>Антидождь на стёкла</li><li class="no">Плёнка</li></ul><a class="btn" href="#bk" data-p="Gloss">Выбрать</a></div></article>
+    <article class="pc"><div class="pc-in"><span class="pc-n">LVL 03</span><h3>Armor</h3><div class="p"><b>129 000</b> RSD</div><ul><li>Всё из Gloss</li><li>Керамика 3 слоя, 5 лет</li><li>Плёнка на капот и фары</li><li>Химчистка салона</li><li>Бесплатный уход 1 год</li></ul><a class="btn o" href="#bk" data-p="Armor">Выбрать</a></div></article>
+  </div>
+</section>
+
+<!-- РАБОТЫ: горизонтальная галерея -->
+<section class="gal" id="gal">
+  <div class="gal-pin">
+    <div class="gal-h"><p class="kick">04 · Работы</p><h2 class="h2">Уехали блестящими</h2><span class="gal-c"><b id="gi">01</b> / 06</span></div>
+    <div class="gal-tr" id="galw"></div>
+  </div>
+</section>
+
+<!-- ЗАПИСЬ -->
+<section class="bk" id="bk">
+  <div class="bk-l"><p class="kick">05 · Запись</p><h2 class="bk-h" data-split>Заезжайте под&nbsp;свет</h2><p class="sd" data-up>Выберите день — подтвердим время в течение часа. Осмотр и консультация бесплатно.</p><p class="bk-a" data-up>Белград, Нови Београд<br>Пн–Сб 8:00–20:00</p></div>
+  <div class="bk-r">
+    <form id="f" novalidate>
+      <p class="lbl">День</p><div class="days" id="days"></div>
+      <p class="lbl">Пакет</p><div class="chips" id="pkg"><button type="button">Refresh</button><button type="button" class="on">Gloss</button><button type="button">Armor</button><button type="button">Только консультация</button></div>
+      <label class="fl"><input id="car" required placeholder=" "><span>Марка и модель*</span></label>
+      <label class="fl"><input type="tel" required placeholder=" "><span>Телефон*</span></label>
+      <button class="btn" type="submit" data-mag><span>Записаться</span><i>→</i></button>
+    </form>
+    <div class="ok" id="ok" hidden><h3>Вы записаны</h3><p id="okt"></p></div>
+  </div>
+</section>
 </main>
-<footer><div class="w"><span>© 2026 GLOSS LAB</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
 
-<script>
-const $=id=>document.getElementById(id);
-const Z=[[24,46,'Кузов','Восстановительная полировка','Убираем голограммы, мелкие царапины и следы моек. Возвращаем глубину цвета.','от 24 000 RSD'],
- [47,30,'Стёкла','Антидождь и полировка стёкол','Вода скатывается уже на 60 км/ч. Убираем следы дворников.','от 4 500 RSD'],
- [86,62,'Фары','Полировка и плёнка на фары','Мутные фары снова прозрачные, плёнка защищает от сколов.','от 6 000 RSD'],
- [79,76,'Диски','Химчистка и керамика дисков','Тормозная пыль больше не въедается, диски моются водой.','от 7 500 RSD'],
- [44,58,'Салон','Химчистка салона','Сиденья, потолок, ковры. Убираем запахи озонатором.','от 14 000 RSD']];
-$('zcar').insertAdjacentHTML('beforeend',Z.map((z,i)=>`<button class="hot" style="left:${z[0]}%;top:${z[1]}%" data-i="${i}" aria-label="${z[2]}">${i+1}</button>`).join(''));
-function zone(i){const z=Z[i];$('zinfo').innerHTML=`<div class="n">ЗОНА 0${i+1} · ${z[2].toUpperCase()}</div><h3>${z[3]}</h3><p>${z[4]}</p><div class="pr">${z[5]}</div>`;
- document.querySelectorAll('.hot').forEach((h,k)=>h.classList.toggle('on',k===i))}
-zone(0);$('zcar').onclick=e=>{const h=e.target.closest('.hot');if(h)zone(+h.dataset.i)};
-const G=[['p18','Lamborghini Huracán','Плёнка PPF'],['p1','Lexus RC','Полировка'],['p6','Volvo V40','Керамика'],['p10','Audi A6 · салон','Химчистка'],['p14','Porsche Cayenne','Полировка'],['p13','Toyota RAV4','Двухфазная мойка']];
-$('galw').innerHTML=G.map(([c,n,t],k)=>`<div class="gi rv"><img src="img/${c}.webp" alt="${n}" loading="lazy"><span>${n}</span><i>${t}</i></div>`).join('');
-const dn=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];let sel=null;const now=new Date();
-$('days').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()+i+1);const off=d.getDay()===0;return `<button type="button" ${off?'disabled':''} data-d="${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}">${d.getDate()}<small>${dn[d.getDay()]}</small></button>`}).join('');
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('days').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.d};
-document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>$('pkg').value=a.dataset.p));
-$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.style.borderColor=b?'#FF3B5C':'';if(b)ok=false});
- if(!sel){$('days').style.outline='1px solid #FF3B5C';ok=false}else $('days').style.outline='';
- if(ok){e.target.style.display='none';$('ok').style.display='block';$('okt').textContent=`${$('car').value}, пакет ${$('pkg').value}, ${sel}. Администратор подтвердит время в течение часа.`}};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
+<footer class="ft">
+  <a class="ft-big chrome" href="#top" aria-label="Наверх">GLOSS/LAB</a>
+  <div class="ft-r"><span>© 2026 GLOSS LAB · Белград</span><span>Пн–Сб 8:00–20:00</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+</footer>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
