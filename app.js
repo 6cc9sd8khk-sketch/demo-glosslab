@@ -17,7 +17,7 @@ const Z=[['Кузов','Восстановительная полировка','
 const hots=$$('.hot');let zi=-1;
 function zone(i,anim=true){if(i===zi)return;zi=i;const z=Z[i];
   hots.forEach((h,k)=>{h.classList.toggle('on',k===i);h.setAttribute('aria-pressed',k===i)});
-  const set=()=>{$('#zn').textContent=`ЗОНА 0${i+1} · ${z[0].toUpperCase()}`;$('#zt').textContent=z[1];$('#zd').textContent=z[2];$('#zp').textContent=z[3]};
+  const set=()=>{$('#zn').textContent=z[0];$('#zt').textContent=z[1];$('#zd').textContent=z[2];$('#zp').textContent=z[3]};
   if(!anim||reduce)return set();
   gsap.to('#zinfo > *',{y:-16,opacity:0,duration:.22,stagger:.03,ease:'power2.in',onComplete:()=>{set();gsap.fromTo('#zinfo > *',{y:22,opacity:0},{y:0,opacity:1,duration:.6,stagger:.05,ease:'expo.out'})}})}
 hots.forEach((h,i)=>h.addEventListener('click',()=>zone(i)));
@@ -39,7 +39,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
   if(!reduce)gsap.from(o.children,{y:30,opacity:0,duration:.8,stagger:.1,ease:'expo.out'})});
 
 /* ---------- галерея ---------- */
-const G=[['p18','Спорткар · синий металлик','Плёнка PPF'],['p1','Купе · серебро','Полировка'],['p6','Универсал · чёрный','Керамика'],['p10','Седан · салон','Химчистка'],['p14','Кроссовер · чёрный','Полировка'],['p13','Кроссовер · мойка','Двухфазная мойка']];
+const G=[['p18','Спорткар, синий металлик','Плёнка PPF'],['p1','Купе, серебро','Полировка'],['p6','Универсал, чёрный','Керамика'],['p10','Седан, салон','Химчистка'],['p14','Кроссовер, чёрный','Полировка'],['p13','Кроссовер, мойка','Двухфазная мойка']];
 $('#galw').innerHTML=G.map(([c,n,t])=>`<figure class="gi" data-cur="${t}"><img src="img/${c}.webp" alt="${n}, ${t.toLowerCase()}" loading="lazy"><figcaption><h3>${n}</h3><span>${t}</span></figcaption></figure>`).join('');
 
 /* ---------- пакеты: подсветка за курсором ---------- */
