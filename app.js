@@ -48,10 +48,15 @@ if(fine)$$('.pc').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBou
 if(reduce){$('#pl').remove();return}
 
 /* ---------- блик за курсором ---------- */
-const L={x:30};const setL=()=>root.style.setProperty('--lx',L.x+'%');
+/* переменная --lx ставится только на видимые блоки (герой, подвал), а не на :root — иначе пересчёт стилей всей страницы каждый кадр */
+const L={x:30},lxEls=[$('#hero'),$('.ft-big')].filter(Boolean),lxVis=new Set();
+const setL=()=>{for(const e of lxVis)e.style.setProperty('--lx',L.x+'%')};
 const lq=gsap.quickTo(L,'x',{duration:.5,ease:'power3',onUpdate:setL});
-if(fine)addEventListener('mousemove',e=>lq(e.clientX/innerWidth*100),{passive:true});
-else gsap.to(L,{x:90,duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:setL});
+let lxTw=null;
+if(fine)addEventListener('mousemove',e=>{if(lxVis.size)lq(e.clientX/innerWidth*100)},{passive:true});
+else lxTw=gsap.to(L,{x:90,duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true,onUpdate:setL});
+const lxIO=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?lxVis.add(e.target):lxVis.delete(e.target));if(lxTw)lxVis.size?lxTw.play():lxTw.pause();setL()});
+lxEls.forEach(e=>lxIO.observe(e));
 
 /* ---------- прелоадер: луч сканера ---------- */
 const words=$$('#hh > span');
@@ -83,7 +88,7 @@ const wire=$$('.wire path,.wire circle');
 wire.forEach(p=>{const l=p.getTotalLength?p.getTotalLength():800;gsap.set(p,{strokeDasharray:l,strokeDashoffset:l})});
 gsap.to(wire,{strokeDashoffset:0,duration:2.2,stagger:.06,ease:'power2.inOut',scrollTrigger:{trigger:'#zcar',start:'top 75%'}});
 gsap.from(hots,{scale:0,duration:.7,stagger:.1,delay:1.2,ease:'back.out(2.5)',scrollTrigger:{trigger:'#zcar',start:'top 75%'}});
-gsap.fromTo('#scanbar',{attr:{x:-160}},{attr:{x:1000},duration:3.2,ease:'power1.inOut',repeat:-1,repeatDelay:1});
+{const sb=$('#scanbar');if(sb){const tw=gsap.fromTo(sb,{attr:{x:-160}},{attr:{x:1000},duration:3.2,ease:'power1.inOut',repeat:-1,repeatDelay:1});new IntersectionObserver(e=>e[0].isIntersecting?tw.resume():tw.pause()).observe(sb.ownerSVGElement||sb)}}
 
 /* слои защиты */
 const sls=$$('.sl'),lis=$$('#lyl li'),mk=$('#mk'),MK=[0,30,45,85,88,288];
