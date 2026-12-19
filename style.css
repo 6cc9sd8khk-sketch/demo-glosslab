@@ -267,3 +267,8 @@ body{font:300 17px/1.65 var(--f)}
 .fl :focus+span,.fl :not(:placeholder-shown)+span{text-transform:none;letter-spacing:0;font-size:12px}
 .ft-big{font-weight:300;font-size:12vw;color:#14181D}
 @media (max-width:560px){.hero-h{font-size:clamp(32px,9.6vw,52px)}}
+
+/* лёгкая доработка: заголовок и текст читаются поверх фото */
+.hero-h{text-shadow:0 2px 34px rgba(0,0,0,.55)}
+.hero-row p{color:#D4DAE0;font-size:18.5px}
+.stats span{color:#B4BCC5}
