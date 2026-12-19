@@ -23,7 +23,28 @@ function hexes(c,cx,cy,sx,sy,r,glow,alpha){
   }
   c.restore();
 }
+const CAR=new Image();CAR.src='img/p9.webp';
+function car(c,hazy){
+  // фото капота: кроп без эмблемы и номера, по ширине экрана
+  const iw=CAR.naturalWidth,ih=CAR.naturalHeight,sx0=iw*.24,sw0=iw-sx0;
+  const k=Math.max(W/sw0,H/ih),dw=sw0*k,dh=ih*k,dx=(W-dw)/2,dy=(H-dh)*.35;
+  c.filter=hazy?'blur(2.5px) saturate(.4) brightness(1.18) contrast(.78)':'contrast(1.18) brightness(.82) saturate(1.05)';
+  c.drawImage(CAR,sx0,0,sw0,ih,dx,dy,dw,dh);c.filter='none';
+  const v=c.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(7,9,12,.55)');v.addColorStop(.4,'rgba(7,9,12,.05)');v.addColorStop(1,'rgba(7,9,12,.8)');c.fillStyle=v;c.fillRect(0,0,W,H);
+  if(!hazy)return;
+  const cx=W*.56,cy=H*.24;
+  c.fillStyle='rgba(205,214,224,.13)';c.fillRect(0,0,W,H);
+  seed=11;const R=Math.hypot(W,H)*.75;
+  for(let n=0;n<2600;n++){
+    const rr=Math.pow(rnd(),.75)*R,a=rnd()*Math.PI*2,len=.04+rnd()*.22;
+    const fall=Math.max(0,1-rr/R);const al=(.06+rnd()*.34)*fall*fall+.02;
+    c.beginPath();c.ellipse(cx,cy+rr*.08,rr,rr*.62,0,a,a+len);
+    c.strokeStyle=`rgba(255,255,255,${al})`;c.lineWidth=.5+rnd()*.9;c.stroke();
+  }
+  for(let n=0;n<70;n++){const x=rnd()*W,y=rnd()*H,l=30+rnd()*140,an=rnd()*Math.PI;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(an)*l,y+Math.sin(an)*l);c.strokeStyle=`rgba(255,255,255,${.05+rnd()*.08})`;c.lineWidth=.6;c.stroke()}
+}
 function base(c,hazy){
+  if(CAR.complete&&CAR.naturalWidth)return car(c,hazy);
   const g=c.createLinearGradient(0,0,0,H);
   g.addColorStop(0,hazy?'#2c3036':'#23272d');g.addColorStop(.35,'#0e1013');g.addColorStop(1,'#040506');
   c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -98,7 +119,7 @@ cvH.addEventListener('pointerleave',()=>{if(!down){pad.classList.remove('on');la
 cvH.addEventListener('touchstart',e=>{const t=e.touches[0];const [x,y]=pos(t);if(!inside(x,y)||clean)return;e.preventDefault()},{passive:false});
 cvH.addEventListener('touchmove',e=>{if(down)e.preventDefault()},{passive:false});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(W!==hero.getBoundingClientRect().width)layout()},150)});
-layout();
+layout();CAR.onload=()=>{if(!clean)layout();else{const p=cvP.getContext('2d');p.setTransform(DPR,0,0,DPR,0,0);base(p,false)}};
 
 /* ===== разрез лака ===== */
 const LY=[['f','Плёнка PPF',200,'Держит камни и песок на трассе. Мелкие царапины затягиваются от тепла.'],
